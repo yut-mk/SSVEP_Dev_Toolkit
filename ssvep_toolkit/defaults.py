@@ -11,6 +11,10 @@ RESAMPLE_HZ      = 250
 FB_BANDS         = [(5, 45), (12, 45), (18, 45), (24, 45), (30, 45)]
 WEIGHT_EXP       = 1.25
 EEG_CHANNEL_IDXS = list(range(8))
+# Peak-to-peak artifact threshold, in z units (applied after per-channel
+# normalisation). A z-scored window of n samples can never exceed ~sqrt(2n)
+# peak-to-peak, so this must be well below that bound to ever trigger.
+ARTIFACT_PTP_Z   = 10.0
 
 # ── Calibration overlay ───────────────────────────────────────────────────────
 CALIB_WEIGHT           = 0.3

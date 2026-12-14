@@ -17,3 +17,7 @@ EMG_Data/
 
 # Test cache
 .pytest_cache/
+
+# Trained models (subject-specific; pickles execute code on load)
+*.pkl
+models/

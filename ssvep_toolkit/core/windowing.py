@@ -6,6 +6,8 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy import signal
 
+from ssvep_toolkit.defaults import ARTIFACT_PTP_Z
+
 
 def windowize(
     X: NDArray,
@@ -14,7 +16,7 @@ def windowize(
     stride_sec: float,
     drop_start_sec: float,
     drop_end_sec: float,
-    amp_threshold: float = 100.0,
+    amp_threshold: float = ARTIFACT_PTP_Z,
 ) -> NDArray:
     """
     Slice a continuous EEG recording into overlapping windows.
@@ -31,7 +33,7 @@ def windowize(
     stride_sec     : Stride between windows in seconds.
     drop_start_sec : Seconds to skip at the start of the recording.
     drop_end_sec   : Seconds to skip at the end.
-    amp_threshold  : Peak-to-peak rejection threshold (normalised units).
+    amp_threshold  : Peak-to-peak rejection threshold, in z units.
 
     Returns
     -------
@@ -51,8 +53,9 @@ def windowize(
     for s in range(start, end - win + 1, stride):
         epoch = X[:, s : s + win].copy()
         epoch = signal.detrend(epoch, axis=-1, type="linear")
+        mu    = np.median(epoch, axis=-1, keepdims=True)
         std   = epoch.std(axis=-1, keepdims=True) + 1e-12
-        epoch = epoch / std
+        epoch = (epoch - mu) / std
         if np.any(epoch.max(axis=-1) - epoch.min(axis=-1) > amp_threshold):
             continue
         trials.append(epoch)

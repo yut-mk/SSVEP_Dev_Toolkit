@@ -26,6 +26,7 @@ from ssvep_toolkit.core.calibration import blend_scores
 from ssvep_toolkit.core.fbtrca import FBTRCA, class_to_freq_map
 from ssvep_toolkit.core.preprocessing import preprocess
 from ssvep_toolkit.defaults import (
+    ARTIFACT_PTP_Z,
     CLENCH_GATE_SEC as DEFAULT_CLENCH_GATE,
     LSL_EEG_STREAM,
     LSL_EMG_STREAM,
@@ -212,9 +213,10 @@ def _run(
             win_resampled = int(st.win_sec * epoch_sfreq)
             epoch = buf_proc[:, -win_resampled:]
             epoch = signal.detrend(epoch, axis=-1, type="linear")
+            mu    = np.median(epoch, axis=-1, keepdims=True)
             std   = epoch.std(axis=-1, keepdims=True) + 1e-12
-            epoch = epoch / std
-            if np.any(epoch.max(axis=-1) - epoch.min(axis=-1) > 100.0):
+            epoch = (epoch - mu) / std
+            if np.any(epoch.max(axis=-1) - epoch.min(axis=-1) > ARTIFACT_PTP_Z):
                 continue
 
             if st.in_calibration:
