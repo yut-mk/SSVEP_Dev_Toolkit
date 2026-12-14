@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this software in academic work, please cite it as below."
+type: software
+title: "SSVEP Toolkit"
+abstract: >
+  A lightweight, end-to-end toolkit for Steady-State Visual Evoked Potential (SSVEP)
+  brain-computer interfaces. Provides FBTRCA classification, offline LOFO evaluation
+  with ITR reporting, a live classification GUI, runtime calibration overlay, EMG
+  clench-gating, and hardware-agnostic integration via Lab Streaming Layer (LSL).
+authors:
+  - family-names: "Kiami"
+    given-names: "Yuta"
+    email: "ymkiami@gmail.com"
+version: "0.1.0"
+date-released: 2025-05-16
+license: MIT
+repository-code: "https://github.com/ymkiami/ssvep-toolkit"
+keywords:
+  - SSVEP
+  - BCI
+  - EEG
+  - FBTRCA
+  - LSL
+  - brain-computer interface
+  - neuroscience
+references:
+  - type: article
+    authors:
+      - family-names: "Nakanishi"
+        given-names: "Masaki"
+      - family-names: "Wang"
+        given-names: "Yijun"
+      - family-names: "Chen"
+        given-names: "Xiaogang"
+      - family-names: "Wang"
+        given-names: "Yu-Te"
+      - family-names: "Gao"
+        given-names: "Xiaorong"
+      - family-names: "Jung"
+        given-names: "Tzyy-Ping"
+    title: >
+      Enhancing Detection of SSVEPs for a High-Speed Brain Speller Using Task-Related
+      Component Analysis
+    journal: "IEEE Transactions on Biomedical Engineering"
+    year: 2018
+    volume: 65
+    issue: 1
+    pages: "104--112"
+    doi: "10.1109/TBME.2017.2694818"
